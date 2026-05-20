@@ -19,6 +19,7 @@
             'item' => $item,
             'editRoute' => "invoices.edit",
             'showRoute' => "invoices.read",
+            'markPaidRoute' => "invoices.mark-paid",
           ])
 
         </td>

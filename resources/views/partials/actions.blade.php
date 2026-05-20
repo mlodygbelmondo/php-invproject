@@ -1,5 +1,16 @@
-@props(['item', 'showRoute' => null, 'editRoute' => null, "deleteRoute" => null])
+@props(['item', 'showRoute' => null, 'editRoute' => null, "deleteRoute" => null, "markPaidRoute" => null])
 <ul class="site-helpers justify-content-end">
+    @if($markPaidRoute && !$item->paid)
+    <li class="site-helpers__items">
+        <form action="{{ route($markPaidRoute, $item) }}" method="POST">
+            @csrf
+            @method("PATCH")
+            <button type="submit" class="btn site-helpers__links color-persian-green" title="{{ __('Mark as paid') }}">
+                <i class="icon-check" aria-hidden="true"></i>
+            </button>
+        </form>
+    </li>
+    @endif
     @if($showRoute)
     <li class="site-helpers__items">
         <a href="{{ route($showRoute, $item) }}" class="btn site-helpers__links color-persian-green"><i class="icon-clipboard" aria-hidden="true"></i></a>
